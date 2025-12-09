@@ -1,0 +1,23 @@
+{% extends 'plantilla_base.html' %}
+
+{% block titulo %}Notificaciones - MiniRed Social{% endblock %}
+
+{% block contenido %}
+    <h1 class="mb-4">Notificaciones</h1>
+    <div class="list-group">
+        <!-- Placeholder para notificaciones -->
+        <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">A @usuario_amigo_1 le gustó tu publicación.</h5>
+                <small>hace 3 minutos</small>
+            </div>
+            <p class="mb-1">"Mi primera publicación en MiniRed Social. ¡Hola mundo!"</p>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">@usuario_amigo_2 te ha enviado una solicitud de amistad.</h5>
+                <small class="text-muted">hace 1 hora</small>
+            </div>
+        </a>
+    </div>
+{% endblock %}

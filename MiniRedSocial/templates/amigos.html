@@ -1,0 +1,43 @@
+{% extends 'plantilla_base.html' %}
+
+{% block titulo %}Amigos - MiniRed Social{% endblock %}
+
+{% block contenido %}
+    <h1 class="mb-4">Mis Amigos</h1>
+    <div class="mb-3">
+        <strong>Sigues:</strong> {{ following_count }} · <strong>Te siguen:</strong> {{ followers_count }}
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        {% for item in profiles %}
+        {% with profile=item.profile %}
+        <div class="col">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" class="rounded-circle mb-2" width="90" height="90" alt="Avatar">
+                    {% else %}
+                        <svg class="bd-placeholder-img rounded-circle mb-2" width="90" height="90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 90x90" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" height="100%" fill="#777"></rect></svg>
+                    {% endif %}
+                    <h5 class="card-title">{{ profile.user.get_full_name|default:profile.user.username }}</h5>
+                    <p class="card-text">@{{ profile.user.username }}</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-secondary">Ver Perfil</a>
+                        <form action="{% url 'toggle_friend' profile.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            {% if item.is_following %}
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-sm btn-primary">Agregar</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+        {% empty %}
+        <p>No hay otros usuarios.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

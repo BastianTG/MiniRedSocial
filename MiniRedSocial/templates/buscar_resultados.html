@@ -1,0 +1,29 @@
+{% extends 'plantilla_base.html' %}
+
+{% block titulo %}Resultados de Búsqueda - MiniRed Social{% endblock %}
+
+{% block contenido %}
+    <h1 class="mb-4">Resultados de búsqueda para: "{{ query }}"</h1>
+
+    {% if resultados %}
+        <div class="list-group">
+            <!-- Bucle para mostrar resultados reales -->
+            {% for resultado in resultados %}
+                <a href="#" class="list-group-item list-group-item-action">
+                    <h5 class="mb-1">{{ resultado.username }}</h5>
+                    <p class="mb-1">@{{ resultado.username }}</p>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info" role="alert">
+            No se encontraron usuarios que coincidan con tu búsqueda.
+        </div>
+    {% endif %}
+
+    <!-- Placeholder para mostrar cuando no hay resultados reales -->
+    {% if not resultados %}
+        <p class="text-muted mt-4">Ejemplo de cómo se verían los resultados:</p>
+        <div class="list-group"><div class="list-group-item"><h5 class="mb-1">Nombre de Usuario Encontrado</h5><p class="mb-1">@usuario_encontrado</p></div></div>
+    {% endif %}
+{% endblock %}

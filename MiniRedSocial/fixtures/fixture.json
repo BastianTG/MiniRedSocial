@@ -1,0 +1,33 @@
+[
+    {
+        "model": "MiniRedSocial.profile",
+        "pk": 1,
+        "fields": {
+            "user": 1,
+            "bio": "Biografía del usuario 1",
+            "location": "Chile",
+            "avatar": "avatars/default.jpg"
+        }
+    },
+    {
+        "model": "MiniRedSocial.post",
+        "pk": 1,
+        "fields": {
+            "author": 1,
+            "content": "Primer post de prueba",
+            "image": "",
+            "created_at": "2024-01-01T12:00:00Z",
+            "updated_at": "2024-01-01T12:00:00Z"
+        }
+    },
+    {
+        "model": "MiniRedSocial.comment",
+        "pk": 1,
+        "fields": {
+            "post": 1,
+            "author": 1,
+            "content": "Comentario inicial",
+            "created_at": "2024-01-01T12:05:00Z"
+        }
+    }
+]

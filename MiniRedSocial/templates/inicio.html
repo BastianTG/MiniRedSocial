@@ -1,0 +1,64 @@
+{% extends 'plantilla_base.html' %}
+
+{% block titulo %}Inicio - MiniRed Social{% endblock %}
+
+{% block contenido %}
+    {% if user.is_authenticated %}
+        <h1 class="mb-4">Feed de Actividad</h1>
+        
+        <!-- Formulario para crear un nuevo post -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Crear una nueva publicación</h5>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea class="form-control" name="contenido_post" rows="3" placeholder="¿Qué estás pensando, {{ user.username }}?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Publicar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Feed de posts dinámico -->
+        <div class="d-flex flex-column gap-3">
+            {% for post in posts %}
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">@{{ post.author.username }}</h6>
+                    <p class="card-text">{{ post.content }}</p>
+                    {% if post.image %}
+                    <div class="mb-2">
+                        <img src="{{ post.image.url }}" class="img-fluid rounded" alt="Imagen del post">
+                    </div>
+                    {% endif %}
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">{{ post.created_at|timesince }} atrás</small>
+
+                        <form action="{% url 'like_post' post.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            {% if user.is_authenticated and user in post.likes.all %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">♥ {{ post.total_likes }}</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-sm btn-outline-primary">♡ {{ post.total_likes }}</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No hay publicaciones todavía. Sé el primero en publicar.</p>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="p-5 mb-4 bg-body-tertiary rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Bienvenido a MiniRed Social</h1>
+                <p class="col-md-8 fs-4">Conéctate, comparte y descubre lo que está pasando en el mundo de tus amigos. Únete a nuestra comunidad hoy mismo.</p>
+                <a href="{% url 'registro' %}" class="btn btn-primary btn-lg" type="button">Registrarse</a>
+                <a href="{% url 'login' %}" class="btn btn-secondary btn-lg" type="button">Iniciar Sesión</a>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

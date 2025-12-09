@@ -1,0 +1,72 @@
+{% extends 'plantilla_base.html' %}
+
+{% block titulo %}Mensajes - MiniRed Social{% endblock %}
+
+{% block contenido %}
+    <h1 class="mb-4">Mensajes</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="list-group">
+                <h5 class="mb-2">Amigos</h5>
+                {% if friends %}
+                    {% for friend in friends %}
+                        <a href="?u={{ friend.user.username }}" class="list-group-item list-group-item-action {% if selected_user and selected_user.username == friend.user.username %}active{% endif %}">
+                            {{ friend.user.get_full_name|default:friend.user.username }}
+                            <div class="small text-muted">@{{ friend.user.username }}</div>
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No tienes amigos mutuos todavía.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            {% if selected_user %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>Conversación con {{ selected_user.get_full_name|default:selected_user.username }} (@{{ selected_user.username }})</h5>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body" style="max-height:60vh; overflow:auto;">
+                        {% for msg in messages %}
+                            {% if msg.sender == request.user %}
+                                <div class="text-end mb-2">
+                                    <div class="d-inline-block bg-primary text-white p-2 rounded">{{ msg.content }}</div>
+                                    <div class="small text-muted">{{ msg.created_at|timesince }} atrás</div>
+                                </div>
+                            {% else %}
+                                <div class="text-start mb-2">
+                                    <div class="d-inline-block bg-light p-2 rounded">{{ msg.content }}</div>
+                                    <div class="small text-muted">{{ msg.created_at|timesince }} atrás</div>
+                                </div>
+                            {% endif %}
+                        {% empty %}
+                            <p class="text-muted">No hay mensajes aún. Sé el primero en escribir.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="recipient" value="{{ selected_user.username }}">
+                            <div class="mb-3">
+                                <textarea name="content" class="form-control" rows="3" placeholder="Escribe un mensaje..." required></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-primary">Enviar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">Selecciona un amigo para ver la conversación o envía un mensaje desde su perfil.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,130 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "ana.gomez",
+      "first_name": "Ana",
+      "last_name": "Gómez",
+      "email": "ana.gomez@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "carlos.diaz",
+      "first_name": "Carlos",
+      "last_name": "Díaz",
+      "email": "carlos.diaz@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:01:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "laura.perez",
+      "first_name": "Laura",
+      "last_name": "Pérez",
+      "email": "laura.perez@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:02:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "pedro.martin",
+      "first_name": "Pedro",
+      "last_name": "Martín",
+      "email": "pedro.martin@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:03:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 6,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sofia.ruiz",
+      "first_name": "Sofía",
+      "last_name": "Ruiz",
+      "email": "sofia.ruiz@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:04:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 7,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "elena.blanco",
+      "first_name": "Elena",
+      "last_name": "Blanco",
+      "email": "elena.blanco@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:05:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 8,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "javier.moreno",
+      "first_name": "Javier",
+      "last_name": "Moreno",
+      "email": "javier.moreno@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:06:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$VnqAEmY83LhezzRkBIdDqJ$+oIWJTNFWU0LCRY0MUt8lQZIqZQ2LOIjV73oPGocIrI=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "lucia.jimenez",
+      "first_name": "Lucía",
+      "last_name": "Jiménez",
+      "email": "lucia.jimenez@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2023-10-27T10:07:00Z"
+    }
+  }
+]
